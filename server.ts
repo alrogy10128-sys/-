@@ -12,7 +12,7 @@ async function startServer() {
 
   // API route to handle form submission
   app.post("/api/apply", async (req, res) => {
-    const { groupName, leader, deputy, members, discordId } = req.body;
+    const { gangName, leader, deputy, manager, members, discordId } = req.body;
 
     const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
 
@@ -21,17 +21,18 @@ async function startServer() {
     }
 
     const embed = {
-      title: "📋 طلب نقل قروب جديد",
+      title: "🔥 طلب فتح عصابة جديد",
       color: 0xFFBF00, // Amber color matching the logo
       fields: [
-        { name: "🏰 اسم القروب", value: groupName || "غير محدد", inline: true },
-        { name: "👤 مسؤول القروب", value: leader || "غير محدد", inline: true },
-        { name: "👥 نائب المسؤول", value: deputy || "غير محدد", inline: true },
-        { name: "🆔 ديسكورد المسؤول", value: discordId || "غير محدد", inline: false },
+        { name: "💀 اسم العصابة", value: gangName || "غير محدد", inline: true },
+        { name: "👑 ليدر العصابة", value: leader || "غير محدد", inline: true },
+        { name: "🥈 نائب الليدر", value: deputy || "غير محدد", inline: true },
+        { name: "👔 مسؤول العصابة", value: manager || "غير محدد", inline: true },
+        { name: "🆔 ديسكورد المسؤول", value: discordId || "غير محدد", inline: true },
         { name: "📝 الأعضاء", value: members || "لا يوجد أعضاء", inline: false },
       ],
       timestamp: new Date().toISOString(),
-      footer: { text: "Chill Town RP Application System" },
+      footer: { text: "Chill Town RP Gang System" },
     };
 
     try {

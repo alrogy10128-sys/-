@@ -13,9 +13,10 @@ const DISCORD_LINK = "https://discord.gg/c1rp";
 
 export default function App() {
   const [formData, setFormData] = useState({
-    groupName: '',
+    gangName: '',
     leader: '',
     deputy: '',
+    manager: '',
     discordId: '',
     members: ''
   });
@@ -36,7 +37,7 @@ export default function App() {
 
       if (response.ok) {
         setStatus('success');
-        setFormData({ groupName: '', leader: '', deputy: '', discordId: '', members: '' });
+        setFormData({ gangName: '', leader: '', deputy: '', manager: '', discordId: '', members: '' });
       } else {
         const data = await response.json();
         throw new Error(data.error || 'حدث خطأ أثناء إرسال الطلب');
@@ -70,7 +71,7 @@ export default function App() {
             referrerPolicy="no-referrer"
           />
           <h1 className="text-5xl font-bold mb-2 tracking-tight text-white">Chill Town RP</h1>
-          <p className="text-amber-400 text-lg font-medium">نظام تقديم طلبات نقل القروبات</p>
+          <p className="text-amber-400 text-lg font-medium">نظام تقديم طلبات فتح العصابات</p>
         </motion.div>
 
         {/* Application Form Card */}
@@ -86,7 +87,7 @@ export default function App() {
                 <Users className="w-6 h-6 text-amber-400" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white">نموذج التقديم</h2>
+                <h2 className="text-xl font-bold text-white">نموذج فتح عصابة</h2>
                 <p className="text-zinc-400 text-sm">يرجى تعبئة كافة البيانات بدقة</p>
               </div>
             </div>
@@ -103,19 +104,19 @@ export default function App() {
 
           <form onSubmit={handleSubmit} className="space-y-6" dir="rtl">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Group Name */}
+              {/* Gang Name */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-zinc-300 flex items-center gap-2">
                   <Users className="w-4 h-4 text-amber-400" />
-                  اسم القروب
+                  اسم العصابة
                 </label>
                 <input
                   required
                   type="text"
-                  placeholder="مثال: Chilltown Kings"
+                  placeholder="مثال: Grove Street"
                   className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50 transition-all"
-                  value={formData.groupName}
-                  onChange={(e) => setFormData({ ...formData, groupName: e.target.value })}
+                  value={formData.gangName}
+                  onChange={(e) => setFormData({ ...formData, gangName: e.target.value })}
                 />
               </div>
 
@@ -123,7 +124,7 @@ export default function App() {
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-zinc-300 flex items-center gap-2">
                   <User className="w-4 h-4 text-amber-400" />
-                  ايدي الديسكورد (للمسؤول)
+                  ايدي الديسكورد (لليدر)
                 </label>
                 <input
                   required
@@ -139,7 +140,7 @@ export default function App() {
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-zinc-300 flex items-center gap-2">
                   <User className="w-4 h-4 text-amber-400" />
-                  مسؤول القروب
+                  ليدر العصابة
                 </label>
                 <input
                   required
@@ -155,7 +156,7 @@ export default function App() {
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-zinc-300 flex items-center gap-2">
                   <UserPlus className="w-4 h-4 text-amber-400" />
-                  نائب المسؤول
+                  نائب الليدر
                 </label>
                 <input
                   required
@@ -166,13 +167,29 @@ export default function App() {
                   onChange={(e) => setFormData({ ...formData, deputy: e.target.value })}
                 />
               </div>
+
+              {/* Manager */}
+              <div className="space-y-2 md:col-span-2">
+                <label className="text-sm font-semibold text-zinc-300 flex items-center gap-2">
+                  <User className="w-4 h-4 text-amber-400" />
+                  مسؤول العصابة
+                </label>
+                <input
+                  required
+                  type="text"
+                  placeholder="الاسم الثلاثي"
+                  className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50 transition-all"
+                  value={formData.manager}
+                  onChange={(e) => setFormData({ ...formData, manager: e.target.value })}
+                />
+              </div>
             </div>
 
             {/* Members */}
             <div className="space-y-2">
               <label className="text-sm font-semibold text-zinc-300 flex items-center gap-2">
                 <Users className="w-4 h-4 text-amber-400" />
-                قائمة الأعضاء
+                قائمة الأعضاء (6 لاعبين كحد أدنى)
               </label>
               <textarea
                 required
@@ -195,7 +212,7 @@ export default function App() {
               ) : (
                 <>
                   <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  إرسال الطلب
+                  إرسال طلب العصابة
                 </>
               )}
             </button>
@@ -210,7 +227,7 @@ export default function App() {
                   className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl flex items-center gap-3 text-emerald-400"
                 >
                   <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
-                  <p className="text-sm font-medium">تم إرسال طلبك بنجاح! سيتم مراجعته من قبل الإدارة قريباً.</p>
+                  <p className="text-sm font-medium">تم إرسال طلبك بنجاح! سيتم مراجعته من قبل الإدارة خلال 48 ساعة.</p>
                 </motion.div>
               )}
 
@@ -236,11 +253,13 @@ export default function App() {
           transition={{ delay: 0.5 }}
           className="mt-12 text-center text-zinc-500 text-sm max-w-lg"
         >
-          <p className="mb-4">📌 ملاحظات مهمة:</p>
-          <ul className="space-y-2 opacity-80">
-            <li>• يتم مراجعة الطلبات من قبل الإدارة خلال 24 ساعة.</li>
-            <li>• أي قروب غير موثق أو فيه نقص بالمعلومات سيتم رفضه تلقائياً.</li>
-            <li>• يمنع التكرار أو إرسال أكثر من طلب لنفس القروب.</li>
+          <p className="mb-4 text-amber-400 font-bold">📌 شروط فتح العصابة:</p>
+          <ul className="space-y-2 opacity-80 text-right" dir="rtl">
+            <li>• يجب أن يكون الليدر والنائب متواجدين داخل السيرفر بشكل دائم.</li>
+            <li>• يجب أن يكون عدد الأعضاء لا يقل عن 6 لاعبين نشطين.</li>
+            <li>• يجب أن تكون الفكرة والأسلوب متوافقين مع قوانين المدينة.</li>
+            <li>• يمنع تقليد أو نسخ عصابات موجودة مسبقاً.</li>
+            <li>• الطلبات الناقصة أو غير الجادة سيتم تجاهلها.</li>
           </ul>
           <p className="mt-8 font-semibold text-amber-500/50">Chill Town RP © 2026</p>
         </motion.div>
