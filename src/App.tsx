@@ -69,7 +69,7 @@ export default function App() {
             className="w-32 h-32 mx-auto mb-6 rounded-full shadow-2xl shadow-amber-500/20 border-2 border-amber-500/30"
             referrerPolicy="no-referrer"
           />
-          <h1 className="text-5xl font-bold mb-2 tracking-tight text-white">Chilltown RP</h1>
+          <h1 className="text-5xl font-bold mb-2 tracking-tight text-white">Chill Town RP</h1>
           <p className="text-amber-400 text-lg font-medium">نظام تقديم طلبات نقل القروبات</p>
         </motion.div>
 
@@ -242,7 +242,7 @@ export default function App() {
             <li>• أي قروب غير موثق أو فيه نقص بالمعلومات سيتم رفضه تلقائياً.</li>
             <li>• يمنع التكرار أو إرسال أكثر من طلب لنفس القروب.</li>
           </ul>
-          <p className="mt-8 font-semibold text-amber-500/50">Chilltown RP © 2026</p>
+          <p className="mt-8 font-semibold text-amber-500/50">Chill Town RP © 2026</p>
         </motion.div>
       </main>
     </div>

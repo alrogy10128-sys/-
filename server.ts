@@ -31,7 +31,7 @@ async function startServer() {
         { name: "📝 الأعضاء", value: members || "لا يوجد أعضاء", inline: false },
       ],
       timestamp: new Date().toISOString(),
-      footer: { text: "Chilltown RP Application System" },
+      footer: { text: "Chill Town RP Application System" },
     };
 
     try {
